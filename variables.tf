@@ -22,6 +22,10 @@ Optional:
             - duration (required)
         - name (required)
         - priority (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -47,6 +51,11 @@ EOT
       name     = string
       priority = number
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
